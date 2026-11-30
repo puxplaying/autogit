@@ -417,6 +417,9 @@ function maincheck() {
             git reset --hard origin/"$BRANCH" # reset files to how they were before
             git clean -f -d                   # clear any other changes you've done
             buildoptions
+            if [ "$UPDCHECK" == "2" ] && [ -e "PKGBUILD" ]; then
+            	makepkg --printsrcinfo >.SRCINFO # local version reference for .bin packages with pkgver hack
+            fi
             # Check if it's a Git Package to create a log for updating
             cd "$DIR/packages/$GITDIR/$p" || exit
             gitfile=.gitcheck
@@ -458,6 +461,9 @@ function maincheck() {
         rm -rf original &>/dev/null
         mkdir -p "$DIR/$GITHUBBINARY"
         buildoptions
+        if [ "$UPDCHECK" == "2" ] && [ -e "PKGBUILD" ]; then
+            	makepkg --printsrcinfo >.SRCINFO # local version reference for .bin packages with pkgver hack
+        fi
         # Check if it's a Git Package to create a log for updating
         cd "$DIR/packages/$GITDIR/$p" || exit
         gitfile=.gitcheck
